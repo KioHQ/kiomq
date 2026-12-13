@@ -27,11 +27,9 @@
 - **Reliability** – retries, backoff strategies, stalled-job detection.
 - **Observability** – events, progress updates, per-worker & per-process metrics.
 
-Inspired by [BullMQ](https://docs.bullmq.io/)'s ergonomics, implemented as an embeddable Rust library.
-
 ---
 
-**Contents:** [Key features](#key-features) · [Tokio runtime](#tokio-runtime-requirements) · [Installation](#installation) · [Quick-start](#quick-start) · [Panics & errors](#panics--errors-in-the-processor) · [Configuration](#configuration) · [Events & observability](#events--observability) · [Progress updates](#progress-updates) · [Process & worker metrics](#process--worker-metrics) · [Backends](#backends) · [Benchmarks](#benchmarks) · [Testing](#testing) · [License](#license)
+**Contents:** [Key features](#key-features) · [Tokio runtime](#tokio-runtime-requirements) · [Installation](#installation) · [Quick-start](#quick-start) · [Panics & errors](#panics--errors-in-the-processor) · [Configuration](#configuration) · [Events & observability](#events--observability) · [Progress updates](#progress-updates) · [Process & worker metrics](#process--worker-metrics) · [Backends](#backends) · [Benchmarks](#benchmarks) · [Testing](#testing) · [Credits](#credits) · [License](#license)
 
 ---
 
@@ -417,6 +415,11 @@ Enable the repo's git hooks (runs fmt, clippy, tests, and docs on push):
 ```bash
 git config core.hooksPath .githooks
 ```
+
+### Credits
+
+`KioMQ`'s API and job lifecycle are inspired by [BullMQ](https://docs.bullmq.io/), the Node.js queue
+library. Thanks to its authors and contributors for the design it pioneered.
 
 ### License
 
