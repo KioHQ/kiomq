@@ -2243,6 +2243,11 @@ th code {
    ========================================================================== */
 
 .hero {
+  /* Never wider than 1332px (~740px of clip), and on short screens narrow
+     enough that the bar and the whole clip fit below the sticky header.
+     1.8 is the clip's aspect ratio; 64px covers the bar plus breathing room. */
+  --demo-w: min(1332px, 94vw, calc((100vh - var(--header-h) - 64px) * 1.8));
+  --demo-w: min(1332px, 94vw, calc((100svh - var(--header-h) - 64px) * 1.8));
   position: relative;
   overflow: clip;
   background: var(--brand-navy);
@@ -2322,7 +2327,7 @@ th code {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  width: min(1000px, 94vw);
+  width: var(--demo-w);
   margin: 0 auto 20px;
 }
 
@@ -2372,9 +2377,7 @@ th code {
 /* ---- the dashboard -------------------------------------------------------- */
 
 .hero__demo {
-  /* Held near the recording's own 1174px so it is never meaningfully
-     upscaled — the source has no more detail to give. */
-  width: min(1180px, 94vw);
+  width: var(--demo-w);
   margin: 0 auto;
   border: 1px solid rgba(232, 236, 239, 0.16);
   border-radius: var(--radius-lg);
@@ -2503,8 +2506,18 @@ th code {
     padding: 58px 24px 34px;
   }
 
-  .hero__demo {
-    width: min(100%, 96vw);
+  .hero {
+    --demo-w: min(96vw, calc((100vh - var(--header-h) - 64px) * 1.8));
+    --demo-w: min(96vw, calc((100svh - var(--header-h) - 64px) * 1.8));
+  }
+}
+
+/* Short desktop windows: pull the hero copy up so more of the clip shows
+   before the first scroll. */
+@media (max-height: 860px) and (min-width: 641px) {
+  .hero__inner {
+    padding-top: 48px;
+    padding-bottom: 28px;
   }
 }
 
