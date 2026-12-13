@@ -262,6 +262,45 @@
       if (keyLabel) keyLabel.textContent = on ? "pause" : "play";
     };
 
+    /* A wide terminal recording is unreadable on a phone, so offer full screen
+       (sideways where the browser allows it). iPhone Safari only supports
+       the video-specific webkitEnterFullscreen. */
+    var expandBtn = document.querySelector("[data-demo-expand]");
+    var fsEnter =
+      demoVideo.requestFullscreen || demoVideo.webkitRequestFullscreen || demoVideo.webkitEnterFullscreen;
+    var goFull = function () {
+      var p = fsEnter.call(demoVideo);
+      var turn = function () {
+        if (screen.orientation && screen.orientation.lock) {
+          screen.orientation.lock("landscape").catch(function () {});
+        }
+      };
+      if (p && p.then) p.then(turn, function () {});
+      else turn();
+      if (demoVideo.paused && demoVideo.dataset.stopped !== "1") {
+        var q = demoVideo.play();
+        if (q && q.catch) q.catch(function () {});
+      }
+    };
+    if (expandBtn && fsEnter) {
+      expandBtn.hidden = false;
+      expandBtn.addEventListener("click", goFull);
+      /* On phones the whole clip is the tap target. */
+      var smallTouch = window.matchMedia && window.matchMedia("(hover: none) and (max-width: 640px)");
+      demoVideo.addEventListener("click", function () {
+        if (smallTouch && smallTouch.matches && !document.fullscreenElement) goFull();
+      });
+      document.addEventListener("fullscreenchange", function () {
+        if (!document.fullscreenElement && screen.orientation && screen.orientation.unlock) {
+          try {
+            screen.orientation.unlock();
+          } catch (e) {
+            /* not locked */
+          }
+        }
+      });
+    }
+
     if (keyBtn) {
       keyBtn.addEventListener("click", function () {
         demoVideo.dataset.stopped = demoVideo.paused ? "" : "1";

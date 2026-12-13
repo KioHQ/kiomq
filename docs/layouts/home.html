@@ -62,6 +62,11 @@
       <button class="hero__demo-btn" type="button" data-demo-toggle aria-pressed="false">
         <kbd>space</kbd> <span data-demo-state>pause</span>
       </button>
+      {{/* Hidden until site.js confirms the browser can go full screen. */}}
+      <button class="hero__demo-btn hero__demo-expand" type="button" data-demo-expand hidden aria-label="Play the recording full screen">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+        <span>full screen</span>
+      </button>
     </div>
 
     <video
