@@ -9,12 +9,15 @@
 */}}
 <section class="hero">
   <div class="container hero__inner">
-    <p class="eyebrow">Rust &middot; Tokio &middot; MIT licensed</p>
-    <h1>Background jobs at <em>Rust speed</em>.</h1>
+    {{/* The two scaling stories trade places; readers get one plain sentence. */}}
+    <p class="eyebrow hero__kicker">
+      <span class="visually-hidden">Built for Tokio: scale up across cores, scale out across machines.</span>
+      <span aria-hidden="true">Built for Tokio &middot; <span class="hero__kicker-scale">Scale <span class="hero__kicker-swap"><span>up across cores</span><span>out across machines</span></span><span class="hero__kicker-still">up &amp; out</span></span></span>
+    </p>
+    <h1><em>Fearless</em> background jobs.</h1>
     <p class="hero__lede">
-      <strong>KioMQ</strong> is an all-in-one task queue and orchestration library for Rust. Enqueue
-      work, process it across a pool of workers, and keep it durable with Redis — all inside the Tokio
-      runtime you already have.
+      <strong>KioMQ</strong> queues, schedules and retries your jobs inside the Tokio runtime you
+      already run. Add Redis when they need to survive a restart.
     </p>
 
     <div class="install" data-copy-text="cargo add kiomq">

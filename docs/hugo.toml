@@ -5,7 +5,7 @@ enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]
 
 [params]
-  tagline = "Background jobs at Rust speed"
+  tagline = "Fearless background jobs"
   description = "An all-in-one task-queue and orchestration library for Rust. Built for Tokio — scale up across cores, scale out across machines."
   version = "0.2.1"
   # Transparent variants, extracted from assets/logo-dark.png, so the artwork
