@@ -19,6 +19,55 @@
     });
   }
 
+  /* ---------------------------------------------------------- star count */
+  /* The build bakes in a count; refresh it live, cached an hour per visitor
+     to stay well inside GitHub's 60 unauthenticated requests per hour. */
+  var starPill = document.querySelector("[data-gh-stars]");
+  if (starPill && window.fetch) {
+    var repo = starPill.dataset.ghStars;
+    var cacheKey = "kiomq-stars:" + repo;
+    var STAR_TTL = 60 * 60 * 1000;
+
+    var showStars = function (n) {
+      var text = n >= 1000 ? (n / 1000).toFixed(1) + "k" : String(n);
+      var count = starPill.querySelector(".gh-pill__count");
+      if (!count) {
+        count = document.createElement("span");
+        count.className = "gh-pill__count";
+        starPill.appendChild(count);
+      }
+      count.textContent = text;
+      starPill.setAttribute("aria-label", "Star KioMQ on GitHub — " + text + " stars");
+    };
+
+    var cached = null;
+    try {
+      cached = JSON.parse(localStorage.getItem(cacheKey));
+    } catch (e) {
+      /* storage disabled or corrupt — just fetch */
+    }
+    if (cached && typeof cached.n === "number" && Date.now() - cached.at < STAR_TTL) {
+      showStars(cached.n);
+    } else {
+      fetch("https://api.github.com/repos/" + repo, { headers: { Accept: "application/vnd.github+json" } })
+        .then(function (r) {
+          return r.ok ? r.json() : null;
+        })
+        .then(function (data) {
+          if (!data || typeof data.stargazers_count !== "number") return;
+          showStars(data.stargazers_count);
+          try {
+            localStorage.setItem(cacheKey, JSON.stringify({ n: data.stargazers_count, at: Date.now() }));
+          } catch (e) {
+            /* storage disabled — the next page load fetches again */
+          }
+        })
+        .catch(function () {
+          /* offline or rate-limited — keep the build-time count */
+        });
+    }
+  }
+
   /* ----------------------------------------------------------- mobile nav */
   var navToggle = document.querySelector("[data-nav-toggle]");
   var nav = document.getElementById("site-nav");
