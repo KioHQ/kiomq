@@ -2521,17 +2521,23 @@ th code {
     font-size: 16.5px;
   }
 
-  /* Stacked view cards would push the demo off the screen entirely, so they
-     collapse to one scrollable row of labels. */
+  /* The section label is the first thing to drop — the buttons name it now. */
+  .hero__demo-now {
+    display: none;
+  }
+}
+
+/* Below this, five cards either wrap into ragged rows or squeeze their hints,
+   so they collapse to one row of labels that scrolls when it can't fit. */
+@media (max-width: 1100px) {
   .hero__views {
     flex-wrap: nowrap;
     gap: 6px;
     overflow-x: auto;
     scrollbar-width: none;
     padding-inline: 2px;
-    /* Must not stay `center`: centring an overflowing nowrap flex row pushes
-       content past both edges, and the left overflow cannot be scrolled back
-       into view — the first label just loses its opening character. */
+    /* Must not be `center`: centring an overflowing row pushes the first label
+       out of reach. Auto margins below centre it only while it fits. */
     justify-content: flex-start;
   }
 
@@ -2541,12 +2547,15 @@ th code {
     padding: 8px 12px;
   }
 
-  .hero__view-hint {
-    display: none;
+  .hero__view:first-child {
+    margin-left: auto;
   }
 
-  /* The section label is the first thing to drop — the buttons name it now. */
-  .hero__demo-now {
+  .hero__view:last-child {
+    margin-right: auto;
+  }
+
+  .hero__view-hint {
     display: none;
   }
 }
