@@ -497,6 +497,13 @@ kbd {
   user-select: none;
 }
 
+/* Sit in the strip's flex row; absolute positioning would pin it to the hero. */
+.install .code-copy {
+  position: static;
+  flex: none;
+  opacity: 1;
+}
+
 /* ==========================================================================
    sections
    ========================================================================== */
