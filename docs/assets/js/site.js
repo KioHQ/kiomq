@@ -203,6 +203,9 @@
     );
     var shown = -1;
 
+    var tabRow = tabs.length ? tabs[0].parentElement : null;
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     var markShown = function (i) {
       shown = i;
       if (now) now.textContent = SECTIONS[i].label;
@@ -210,6 +213,14 @@
         t.setAttribute("aria-selected", n === i ? "true" : "false");
         t.tabIndex = n === i ? 0 : -1;
       });
+      /* When the row scrolls (narrow screens), keep the active label centred in
+         it. Scrolls the row only, never the page. */
+      if (tabRow && tabs[i] && tabRow.scrollWidth > tabRow.clientWidth) {
+        var rb = tabRow.getBoundingClientRect();
+        var tb = tabs[i].getBoundingClientRect();
+        var left = tabRow.scrollLeft + (tb.left - rb.left) - (rb.width - tb.width) / 2;
+        tabRow.scrollTo({ left: left, behavior: calm ? "auto" : "smooth" });
+      }
     };
 
     demoVideo.addEventListener("timeupdate", function () {
