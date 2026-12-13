@@ -2306,6 +2306,64 @@ th code {
   color: transparent;
 }
 
+/* On narrow screens the line breaks after "Tokio ·", never inside the phrase. */
+.hero__kicker-scale {
+  white-space: nowrap;
+}
+
+/* Both endings share one grid cell, so the line is as wide as the longer one
+   and nothing around it shifts as they swap. */
+.hero__kicker-swap {
+  display: inline-grid;
+  overflow: hidden;
+  vertical-align: bottom;
+  text-align: left;
+  color: var(--amber-hi);
+}
+
+.hero__kicker-swap > span {
+  grid-area: 1 / 1;
+  animation: kicker-swap 7s ease-in-out infinite;
+}
+
+.hero__kicker-swap > span + span {
+  animation-delay: -3.5s;
+}
+
+@keyframes kicker-swap {
+  0% {
+    opacity: 0;
+    transform: translateY(0.9em);
+  }
+  6%,
+  44% {
+    opacity: 1;
+    transform: none;
+  }
+  50%,
+  100% {
+    opacity: 0;
+    transform: translateY(-0.9em);
+  }
+}
+
+.hero__kicker-still {
+  display: none;
+  color: var(--amber-hi);
+}
+
+/* The global reduced-motion rule would freeze the swap on a blank frame, so
+   show a still summary instead. */
+@media (prefers-reduced-motion: reduce) {
+  .hero__kicker-swap {
+    display: none;
+  }
+
+  .hero__kicker-still {
+    display: inline;
+  }
+}
+
 .hero__lede {
   margin: 20px auto 0;
   max-width: 58ch;
