@@ -199,7 +199,7 @@ impl RedisStore {
                         };
                         let mut job = Job::<D, R, P>::new(
                             name,
-                            Some(data.clone()),
+                            Some(data),
                             opts.id,
                             Some(queue_name.as_str()),
                         );
