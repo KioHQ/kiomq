@@ -22,7 +22,7 @@
     </div>
   </div>
 
-  {{/* Three real views in the clip, so the row is navigation into it rather
+  {{/* Five real views in the clip, so the row is navigation into it rather
        than decoration — each button seeks, and the active one keeps tracking
        playback afterwards. */}}
   <div class="hero__views" role="tablist" aria-label="Dashboard views" data-views>
@@ -33,6 +33,10 @@
         "hint" "Attempts, delay, timings and the token for a single job.")
       (dict "id" "metrics" "label" "Worker metrics"
         "hint" "Poll counts, idle time, a duration histogram and percentiles.")
+      (dict "id" "failures" "label" "Failures"
+        "hint" "Failed jobs and the panic trace behind one of them.")
+      (dict "id" "process" "label" "Process metrics"
+        "hint" "CPU, heap usage and allocation histograms per process.")
     -}}
     {{- range $i, $v := $views }}
       <button
@@ -65,7 +69,7 @@
       data-demo-video
       poster="{{ "img/demo-poster.jpg" | relURL }}"
       width="1174"
-      height="676"
+      height="652"
       autoplay
       muted
       loop
@@ -82,7 +86,8 @@
         A recording of kiodsh, KioMQ's terminal dashboard: five queues with their job counts,
         counters for the waiting, prioritized, delayed, stalled, paused, active, completed and failed
         states, a list of running jobs with advancing progress bars, then one job's metadata and
-        per-worker poll timings with a duration histogram and percentiles.
+        per-worker poll timings with a duration histogram and percentiles, then failed jobs with one
+        job's panic trace, and finally process CPU, heap and allocation metrics.
       </span>
       <span class="hero__demo-soon">soon</span>
       <span><code>kiodsh</code>, the terminal dashboard in this recording, is coming soon.</span>

@@ -2312,8 +2312,8 @@ th code {
 }
 
 .hero__view {
-  flex: 1 1 220px;
-  max-width: 300px;
+  flex: 1 1 180px;
+  max-width: 240px;
   padding: 10px 14px;
   border: 1px solid rgba(232, 236, 239, 0.14);
   border-radius: var(--radius);
@@ -2479,7 +2479,7 @@ th code {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1174 / 676;
+  aspect-ratio: 1174 / 652;
   background: var(--brand-navy);
 }
 
