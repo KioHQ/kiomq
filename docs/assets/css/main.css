@@ -2451,6 +2451,22 @@ th code {
   color: var(--brand-cream);
 }
 
+.hero__demo-btn[hidden] {
+  display: none;
+}
+
+/* Sits right after the play/pause toggle, which already takes the auto margin. */
+.hero__demo-expand {
+  margin-left: 0;
+}
+
+/* No keyboard to press space on. */
+@media (hover: none) {
+  .hero__demo-btn kbd {
+    display: none;
+  }
+}
+
 .hero__demo-btn kbd {
   border-color: rgba(232, 236, 239, 0.18);
   background: rgba(232, 236, 239, 0.1);
