@@ -282,6 +282,7 @@ kbd {
 }
 
 .site-nav a {
+  white-space: nowrap;
   padding: 6px 10px;
   border-radius: 7px;
   color: var(--text-soft);
@@ -1797,6 +1798,29 @@ th code {
   }
 }
 
+/* Tablets still get the inline nav, so the action cluster goes icon-only to
+   leave it room. */
+@media (max-width: 1024px) {
+  .gh-pill span:not(.gh-pill__count) {
+    display: none;
+  }
+
+  .gh-pill {
+    padding: 0 9px;
+  }
+
+  .search-btn span,
+  .search-btn kbd {
+    display: none;
+  }
+
+  .search-btn {
+    width: 34px;
+    justify-content: center;
+    padding: 0;
+  }
+}
+
 @media (max-width: 900px) {
   .split {
     grid-template-columns: 1fr;
@@ -1856,24 +1880,8 @@ th code {
     color: var(--text-muted);
   }
 
-  .gh-pill span:not(.gh-pill__count),
   .header-actions > .icon-btn:not(.nav-toggle):not([data-theme-toggle]) {
     display: none;
-  }
-
-  .gh-pill {
-    padding: 0 9px;
-  }
-
-  .search-btn span,
-  .search-btn kbd {
-    display: none;
-  }
-
-  .search-btn {
-    width: 34px;
-    justify-content: center;
-    padding: 0;
   }
 
   /* Single column: menu, then contents, then the article. Both asides become
