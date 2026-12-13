@@ -53,6 +53,7 @@
         href="{{ $links.github }}"
         target="_blank"
         rel="noopener"
+        data-gh-stars="{{ strings.TrimPrefix "https://github.com/" $links.github }}"
         aria-label="Star KioMQ on GitHub{{ with $stars }} — {{ . }} stars{{ end }}"
       >
         {{ partial "icon.html" "github" }}
