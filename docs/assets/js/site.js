@@ -265,6 +265,14 @@
     /* A wide terminal recording is unreadable on a phone, so offer full screen
        (sideways where the browser allows it). iPhone Safari only supports
        the video-specific webkitEnterFullscreen. */
+    var syncDemoPlaying = function () {
+      var on = !demoVideo.paused;
+      if (keyBtn) keyBtn.setAttribute("aria-pressed", on ? "false" : "true");
+      if (keyLabel) keyLabel.textContent = on ? "pause" : "play";
+    };
+    demoVideo.addEventListener("play", syncDemoPlaying);
+    demoVideo.addEventListener("pause", syncDemoPlaying);
+
     var expandBtn = document.querySelector("[data-demo-expand]");
     var fsEnter =
       demoVideo.requestFullscreen || demoVideo.webkitRequestFullscreen || demoVideo.webkitEnterFullscreen;
