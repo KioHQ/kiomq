@@ -139,9 +139,11 @@
        button jumps to. Both are needed: the status line and the active button
        have to keep following playback after a jump. */
     var SECTIONS = [
-      { from: 0, at: 2.6, label: "queues & progress" },
-      { from: 5.4, at: 6, label: "job detail" },
-      { from: 8.6, at: 11, label: "worker metrics" }
+      { from: 0, at: 3.2, label: "queues & progress" },
+      { from: 7, at: 7.2, label: "job detail" },
+      { from: 9.5, at: 11, label: "worker metrics" },
+      { from: 15.4, at: 15.5, label: "failures" },
+      { from: 17.8, at: 18.6, label: "process metrics" }
     ];
 
     var now = document.querySelector("[data-demo-ctx]");
