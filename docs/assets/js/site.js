@@ -299,6 +299,7 @@
         if (smallTouch && smallTouch.matches && !document.fullscreenElement) goFull();
       });
       document.addEventListener("fullscreenchange", function () {
+        demoVideo.controls = document.fullscreenElement === demoVideo;
         if (!document.fullscreenElement && screen.orientation && screen.orientation.unlock) {
           try {
             screen.orientation.unlock();
